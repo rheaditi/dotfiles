@@ -1,0 +1,24 @@
+# Git Configuration for Local Environment
+
+# Base configuration (always included)
+[include]
+
+# Private user configuration (always included)
+[include]
+	path = ~/dev/dotfiles/configs/git/base.gitconfig
+	path = ~/dev/dotfiles/configs/git/private.gitconfig
+
+# Personal configuration (conditional include based on gitdir)
+[includeIf "gitdir:~/dev/personal/"]
+	path = ~/dev/dotfiles/configs/git/user.gitconfig
+
+[includeIf "gitdir:~/dev/dotfiles/"]
+	path = ~/dev/dotfiles/configs/git/user.gitconfig
+
+[includeIf "gitdir:~/dev/dotfiles-private/"]
+	path = ~/dev/dotfiles/configs/git/user.gitconfig
+
+# Credentials go to the macOS Keychain (kept out of base.gitconfig so Linux
+# devboxes, which only include base, use their own helper).
+[credential]
+	helper = osxkeychain
