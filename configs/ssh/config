@@ -1,0 +1,22 @@
+# SSH client config. Symlinked to ~/.ssh/config by scripts/setup.ssh.sh.
+#
+# Personal hosts live here. Work hosts, machine-managed includes and the
+# catch-all default live in the private dotfiles repo and are pulled in by the
+# `Include` at the bottom (scripts/setup.ssh.sh symlinks that file to
+# ~/.ssh/config.private). ssh ignores a missing include, so a public-only
+# checkout works as-is.
+#
+# Order matters: ssh keeps the first value it sees for each option, so the
+# personal block comes first and the private include (which ends with the
+# `Host *` default) comes last.
+
+# GitHub: personal repos (incl. these dotfiles) use the personal key.
+Host github.com
+  AddKeysToAgent yes
+  UseKeychain yes
+  IdentityFile ~/.ssh/id_ed25519_personal
+
+# `Match all` ends the Host block above so the Include applies globally rather
+# than only to github.com.
+Match all
+Include config.private
