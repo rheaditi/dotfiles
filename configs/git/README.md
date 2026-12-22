@@ -120,6 +120,18 @@ links:
 └──────────────────────────────────────────────────────────────────┘
 ```
 
+## `git subtree` shim (macOS)
+
+`git subtree` is a contrib script, so some git builds (for example a managed
+install that lands earlier on `PATH` than Apple's) ship without it.
+`scripts/git/setup-git-subtree-shim.sh` (run by `setup.git.sh`) checks the
+active git's exec path and, only if it lacks `git-subtree` **and** `/usr/bin/git`
+is Apple-signed and provides it, symlinks that script to
+`~/.local/bin/git-subtree`. git resolves `git-<subcommand>` from `PATH`, so
+`git subtree` works again with the newer binary. The shim is removed if the
+active git later gains subtree, and nothing is linked when no Apple-signed git
+exists.
+
 ## Usage
 
 ```sh

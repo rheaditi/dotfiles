@@ -15,7 +15,14 @@ else
   return 1
 fi
 
+log-info "Step 2: Setting up git-subtree shim (only if the active git lacks it)..."
+if "$SCRIPT_DIR/git/setup-git-subtree-shim.sh"; then
+  log-success "✓ git-subtree shim step completed"
+else
+  log-warning "✗ git-subtree shim step failed (continuing)"
+fi
+
 log-success "Git setup completed successfully!"
 log-info "Next steps:"
 log-info "  - Run 'git --no-pager config --list --show-origin' to verify configuration"
-log-info "  - User-specific configurations will be added in future setup steps"
+log-info "  - Run 'git subtree -h' to confirm subtree is available"
