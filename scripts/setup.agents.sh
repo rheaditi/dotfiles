@@ -34,6 +34,9 @@ ROVO_HOME="$HOME/.rovo"
 # next to runtime state.
 CLAUDE_PRIVATE_SETTINGS="${DIR_DOTFILES_PRIVATE:-}/claude/settings.json"
 CLAUDE_PRIVATE_MCP="${DIR_DOTFILES_PRIVATE:-}/claude/mcp.json"
+# Desktop-app scheduled tasks ({taskId}/SKILL.md). Linked as a directory so
+# tasks created or edited in the app land in the private repo directly.
+CLAUDE_PRIVATE_SCHEDULED_TASKS="${DIR_DOTFILES_PRIVATE:-}/claude/scheduled-tasks"
 
 # Claude Code runtime home.
 CLAUDE_HOME="$HOME/.claude"
@@ -121,6 +124,12 @@ setup-claude() {
     link-agent-path "$CLAUDE_PRIVATE_SETTINGS" "$CLAUDE_HOME/settings.json"
   else
     log-info "Private Claude settings not found, skipping: $CLAUDE_PRIVATE_SETTINGS"
+  fi
+
+  if [[ -d "$CLAUDE_PRIVATE_SCHEDULED_TASKS" ]]; then
+    link-agent-path "$CLAUDE_PRIVATE_SCHEDULED_TASKS" "$CLAUDE_HOME/scheduled-tasks"
+  else
+    log-info "Private Claude scheduled tasks not found, skipping: $CLAUDE_PRIVATE_SCHEDULED_TASKS"
   fi
 
   if [[ -f "$CLAUDE_PRIVATE_MCP" ]]; then
